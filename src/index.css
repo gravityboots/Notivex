@@ -1,0 +1,775 @@
+@import "tailwindcss";
+
+/* ── Catppuccin Theme Variables ─────────────────────────────────────── */
+
+/* Latte (light) — default */
+@theme {
+  --color-ctp-rosewater: #dc8a78;
+  --color-ctp-flamingo: #dd7878;
+  --color-ctp-pink: #ea76cb;
+  --color-ctp-mauve: #8839ef;
+  --color-ctp-red: #d20f39;
+  --color-ctp-maroon: #e64553;
+  --color-ctp-peach: #fe640b;
+  --color-ctp-yellow: #df8e1d;
+  --color-ctp-green: #40a02b;
+  --color-ctp-teal: #179299;
+  --color-ctp-sky: #04a5e5;
+  --color-ctp-sapphire: #209fb5;
+  --color-ctp-blue: #1e66f5;
+  --color-ctp-lavender: #7287fd;
+
+  --color-ctp-text: #4c4f69;
+  --color-ctp-subtext1: #5c5f77;
+  --color-ctp-subtext0: #6c6f85;
+  --color-ctp-overlay2: #7c7f93;
+  --color-ctp-overlay1: #8c8fa1;
+  --color-ctp-overlay0: #9ca0b0;
+  --color-ctp-surface2: #acb0be;
+  --color-ctp-surface1: #bcc0cc;
+  --color-ctp-surface0: #ccd0da;
+  --color-ctp-base: #eff1f5;
+  --color-ctp-mantle: #e6e9ef;
+  --color-ctp-crust: #dce0e8;
+
+  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+  --font-noto: 'Noto Sans', 'Noto Sans CJK SC', 'Noto Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Mocha (dark) */
+.dark {
+  --color-ctp-rosewater: #f5e0dc;
+  --color-ctp-flamingo: #f2cdcd;
+  --color-ctp-pink: #f5c2e7;
+  --color-ctp-mauve: #cba6f7;
+  --color-ctp-red: #f38ba8;
+  --color-ctp-maroon: #eba0ac;
+  --color-ctp-peach: #fab387;
+  --color-ctp-yellow: #f9e2af;
+  --color-ctp-green: #a6e3a1;
+  --color-ctp-teal: #94e2d5;
+  --color-ctp-sky: #89dceb;
+  --color-ctp-sapphire: #74c7ec;
+  --color-ctp-blue: #89b4fa;
+  --color-ctp-lavender: #b4befe;
+
+  --color-ctp-text: #cdd6f4;
+  --color-ctp-subtext1: #bac2de;
+  --color-ctp-subtext0: #a6adc8;
+  --color-ctp-overlay2: #9399b2;
+  --color-ctp-overlay1: #7f849c;
+  --color-ctp-overlay0: #6c7086;
+  --color-ctp-surface2: #585b70;
+  --color-ctp-surface1: #45475a;
+  --color-ctp-surface0: #313244;
+  --color-ctp-base: #1e1e2e;
+  --color-ctp-mantle: #181825;
+  --color-ctp-crust: #11111b;
+}
+
+/* Mocha OLED */
+.dark-oled {
+  --color-ctp-rosewater: #f5e0dc;
+  --color-ctp-flamingo: #f2cdcd;
+  --color-ctp-pink: #f5c2e7;
+  --color-ctp-mauve: #cba6f7;
+  --color-ctp-red: #f38ba8;
+  --color-ctp-maroon: #eba0ac;
+  --color-ctp-peach: #fab387;
+  --color-ctp-yellow: #f9e2af;
+  --color-ctp-green: #a6e3a1;
+  --color-ctp-teal: #94e2d5;
+  --color-ctp-sky: #89dceb;
+  --color-ctp-sapphire: #74c7ec;
+  --color-ctp-blue: #89b4fa;
+  --color-ctp-lavender: #b4befe;
+
+  --color-ctp-text: #cdd6f4;
+  --color-ctp-subtext1: #bac2de;
+  --color-ctp-subtext0: #a6adc8;
+  --color-ctp-overlay2: #9399b2;
+  --color-ctp-overlay1: #7f849c;
+  --color-ctp-overlay0: #6c7086;
+  --color-ctp-surface2: #45475a;
+  --color-ctp-surface1: #313244;
+  --color-ctp-surface0: #1e1e2e;
+  --color-ctp-base: #000000;
+  --color-ctp-mantle: #050505;
+  --color-ctp-crust: #000000;
+}
+
+/* ── Base Styles ────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-ctp-base);
+  color: var(--color-ctp-text);
+  min-height: 100dvh;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-ctp-surface2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ctp-overlay0);
+}
+
+/* ── Selection ──────────────────────────────────────────────────────── */
+
+::selection {
+  background-color: var(--color-ctp-blue);
+  color: var(--color-ctp-base);
+}
+
+/* ── tldraw Overrides ───────────────────────────────────────────────── */
+
+/* Keep tldraw's default draw font, use Inter for sans, JetBrains for mono */
+.tl-container {
+  --tl-font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif !important;
+  --tl-font-serif: 'Noto Serif', serif !important;
+  --tl-font-mono: 'JetBrains Mono', ui-monospace, monospace !important;
+}
+
+/* Catppuccin colors for tldraw UI panels/surfaces */
+.tl-container {
+  --color-background: var(--color-ctp-base) !important;
+  --color-panel: var(--color-ctp-mantle) !important;
+  --color-muted-1: var(--color-ctp-surface0) !important;
+  --color-muted-2: var(--color-ctp-surface1) !important;
+  --color-hint: var(--color-ctp-surface0) !important;
+  --color-text-0: var(--color-ctp-text) !important;
+  --color-text-1: var(--color-ctp-subtext1) !important;
+  --color-text-3: var(--color-ctp-subtext0) !important;
+  --color-primary: var(--color-ctp-blue) !important;
+  --color-warn: var(--color-ctp-yellow) !important;
+  --color-text-shadow: none !important;
+  --color-selected: var(--color-ctp-blue) !important;
+  --color-selection-stroke: var(--color-ctp-blue) !important;
+  --color-selection-fill: color-mix(in srgb, var(--color-ctp-blue) 12%, transparent) !important;
+}
+
+/* Fix the thick outline / font glitch on selected shapes */
+.tl-shape[data-shape-type^="nvx-"] .tl-shape-indicator {
+  stroke-width: 1.5px !important;
+}
+
+/* Style panel fonts: match theme */
+.tlui-style-panel {
+  font-family: 'Inter', var(--font-body) !important;
+}
+
+.tlui-style-panel__section__label,
+.tlui-style-panel__section button {
+  font-family: 'Inter', var(--font-body) !important;
+}
+
+/* ── NVX Toolbar ────────────────────────────────────────────────────── */
+
+.nvx-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 14px;
+  background-color: var(--color-ctp-mantle);
+  border-bottom: 1px solid var(--color-ctp-surface0);
+  user-select: none;
+  flex-shrink: 0;
+  z-index: 100;
+}
+
+.nvx-toolbar__logo {
+  font-family: 'Inter', var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--color-ctp-text);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  min-width: 80px;
+}
+
+.nvx-toolbar__group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nvx-toolbar__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-ctp-text);
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nvx-toolbar__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-ctp-subtext0);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.nvx-toolbar__btn:hover {
+  background-color: var(--color-ctp-surface0);
+  color: var(--color-ctp-text);
+}
+
+.nvx-toolbar__btn--active {
+  background-color: var(--color-ctp-surface1);
+  color: var(--color-ctp-mauve);
+}
+
+.nvx-toolbar__dirty {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 8px;
+  color: var(--color-ctp-peach);
+  line-height: 1;
+}
+
+/* ── Mode Toggle Button ─────────────────────────────────────────────── */
+
+.nvx-mode-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px 4px 10px;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+  line-height: 1;
+  height: 34px;
+}
+
+.nvx-mode-toggle--edit {
+  background-color: var(--color-ctp-blue);
+  color: var(--color-ctp-base);
+}
+
+.nvx-mode-toggle--edit:hover {
+  background-color: var(--color-ctp-sapphire);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--color-ctp-blue) 30%, transparent);
+}
+
+.nvx-mode-toggle--view {
+  background-color: var(--color-ctp-surface1);
+  color: var(--color-ctp-text);
+}
+
+.nvx-mode-toggle--view:hover {
+  background-color: var(--color-ctp-surface2);
+}
+
+/* ── NVX Editor Wrapper ─────────────────────────────────────────────── */
+
+.nvx-editor-wrapper {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.nvx-editor-wrapper .tl-container {
+  position: absolute;
+  inset: 0;
+}
+
+/* Page frame: renders an A4 bordered page on the tldraw canvas */
+.nvx-page-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  /* width/height set inline from JS (A4 = 794×1123) */
+  background-color: var(--color-ctp-base);
+  border: 1px solid var(--color-ctp-surface1);
+  border-radius: 2px;
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--color-ctp-crust) 40%, transparent);
+  pointer-events: none;
+}
+
+/* ── Toolbar separators ─────────────────────────────────────────────── */
+
+.nvx-toolbar-sep {
+  width: 1px;
+  height: 20px;
+  background-color: var(--color-ctp-surface1);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+.nvx-toolbar-sep-v {
+  width: 1px;
+  height: 20px;
+  background-color: var(--color-ctp-surface0);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+/* ── MathLive Overrides ─────────────────────────────────────────────── */
+
+math-field {
+  --caret-color: var(--color-ctp-mauve);
+  --selection-background-color: var(--color-ctp-surface1);
+  font-family: var(--font-body);
+}
+
+/* ── Google Fonts (loaded async for perf) ───────────────────────────── */
+/* Fonts loaded via <link> in index.html for better caching */
+
+/* ── NVX Edit Overlay ───────────────────────────────────────────────── */
+
+.nvx-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: nvx-fade-in 0.15s ease-out;
+}
+
+@keyframes nvx-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.nvx-overlay-panel {
+  background-color: var(--color-ctp-mantle);
+  border: 1px solid var(--color-ctp-surface1);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25),
+              0 2px 8px rgba(0, 0, 0, 0.15);
+  width: 90%;
+  max-width: 560px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: nvx-slide-up 0.2s ease-out;
+}
+
+@keyframes nvx-slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.nvx-overlay-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px 10px;
+  border-bottom: 1px solid var(--color-ctp-surface0);
+}
+
+.nvx-overlay-title {
+  margin: 0;
+  font-family: 'Inter', var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-ctp-text);
+}
+
+.nvx-overlay-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-ctp-subtext0);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.nvx-overlay-close:hover {
+  background-color: var(--color-ctp-surface0);
+  color: var(--color-ctp-text);
+}
+
+.nvx-overlay-body {
+  padding: 14px 18px 18px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* ── Overlay edit fields ────────────────────────────────────────────── */
+
+.nvx-edit-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nvx-edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nvx-edit-label {
+  font-family: 'Inter', var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-ctp-subtext0);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.nvx-edit-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.nvx-edit-input {
+  font-family: 'Inter', var(--font-body);
+  font-size: 13px;
+  padding: 6px 10px;
+  border: 1px solid var(--color-ctp-surface1);
+  border-radius: 6px;
+  background-color: var(--color-ctp-base);
+  color: var(--color-ctp-text);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.nvx-edit-input:focus {
+  border-color: var(--color-ctp-blue);
+}
+
+.nvx-edit-input--number {
+  width: 70px;
+}
+
+.nvx-edit-input--mono {
+  font-family: 'JetBrains Mono', var(--font-mono);
+  font-size: 12px;
+}
+
+.nvx-edit-textarea {
+  font-family: 'Inter', var(--font-body);
+  font-size: 13px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-ctp-surface1);
+  border-radius: 6px;
+  background-color: var(--color-ctp-base);
+  color: var(--color-ctp-text);
+  outline: none;
+  resize: vertical;
+  min-height: 60px;
+  transition: border-color 0.15s;
+}
+
+.nvx-edit-textarea:focus {
+  border-color: var(--color-ctp-blue);
+}
+
+.nvx-edit-textarea--code {
+  font-family: 'JetBrains Mono', var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  tab-size: 2;
+}
+
+.nvx-edit-select {
+  font-family: 'Inter', var(--font-body);
+  font-size: 12px;
+  padding: 6px 8px;
+  border: 1px solid var(--color-ctp-surface1);
+  border-radius: 6px;
+  background-color: var(--color-ctp-base);
+  color: var(--color-ctp-text);
+  cursor: pointer;
+  outline: none;
+}
+
+.nvx-edit-select:focus {
+  border-color: var(--color-ctp-blue);
+}
+
+.nvx-edit-btn {
+  font-family: 'Inter', var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border: 1px solid var(--color-ctp-surface1);
+  border-radius: 6px;
+  background-color: var(--color-ctp-surface0);
+  color: var(--color-ctp-text);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.nvx-edit-btn:hover {
+  background-color: var(--color-ctp-surface1);
+}
+
+.nvx-edit-btn-sm {
+  font-size: 14px;
+  font-weight: 700;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  color: var(--color-ctp-subtext0);
+}
+
+.nvx-edit-btn-danger { color: var(--color-ctp-red); }
+.nvx-edit-btn-danger:hover { background-color: color-mix(in srgb, var(--color-ctp-red) 12%, transparent); }
+
+.nvx-edit-color {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nvx-edit-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-ctp-text);
+  cursor: pointer;
+}
+
+.nvx-edit-checkbox input[type="checkbox"] {
+  accent-color: var(--color-ctp-blue);
+}
+
+.nvx-edit-preview {
+  padding: 12px;
+  background-color: var(--color-ctp-base);
+  border: 1px solid var(--color-ctp-surface0);
+  border-radius: 6px;
+  font-size: 18px;
+  text-align: center;
+  color: var(--color-ctp-text);
+  min-height: 40px;
+}
+
+.nvx-edit-mathfield-wrapper {
+  border: 1px solid var(--color-ctp-surface1);
+  border-radius: 6px;
+  background-color: var(--color-ctp-base);
+  padding: 4px 8px;
+}
+
+.nvx-edit-mathfield-wrapper:focus-within {
+  border-color: var(--color-ctp-blue);
+}
+
+/* Table cell grid in overlay */
+.nvx-edit-table-grid {
+  display: grid;
+  gap: 1px;
+  background-color: var(--color-ctp-surface1);
+  border: 1px solid var(--color-ctp-surface1);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.nvx-edit-table-cell {
+  font-family: 'Inter', var(--font-body);
+  font-size: 12px;
+  padding: 6px 8px;
+  border: none;
+  background-color: var(--color-ctp-base);
+  color: var(--color-ctp-text);
+  outline: none;
+  min-width: 60px;
+}
+
+.nvx-edit-table-cell:focus {
+  background-color: color-mix(in srgb, var(--color-ctp-blue) 8%, var(--color-ctp-base));
+}
+
+/* ── Hide default tldraw tools we don't want ────────────────────────── */
+
+/* Hide draw, note, asset, frame, text, geo, line, arrow from default toolbar */
+.tlui-toolbar button[data-testid="tools.draw"],
+.tlui-toolbar button[data-testid="tools.note"],
+.tlui-toolbar button[data-testid="tools.asset"],
+.tlui-toolbar button[data-testid="tools.frame"],
+.tlui-toolbar button[data-testid="tools.text"],
+.tlui-toolbar button[data-testid="tools.geo"],
+.tlui-toolbar button[data-testid="tools.line"],
+.tlui-toolbar button[data-testid="tools.arrow"],
+.tlui-toolbar button[data-testid="tools.laser"],
+.tlui-toolbar button[data-testid="tools.highlight"] {
+  display: none !important;
+}
+
+/* ── Hide font style for arrows & lines ─────────────────────────────── */
+
+.tlui-style-panel [data-testid="style.font"] {
+  display: none !important;
+}
+
+/* ── Hide fill/dash for NVX custom shapes  ──────────────────────────── */
+
+.tlui-style-panel [data-testid="style.fill"],
+.tlui-style-panel [data-testid="style.dash"] {
+  display: none !important;
+}
+
+/* ── KaTeX render container ─────────────────────────────────────────── */
+
+.nvx-katex-render .katex {
+  font-size: inherit;
+}
+
+/* ── Mafs transparent background ────────────────────────────────────── */
+
+.nvx-mafs-wrapper .MafsView {
+  background: transparent !important;
+}
+
+/* ── Hide number input spin arrows ──────────────────────────────────── */
+
+.nvx-no-spin::-webkit-outer-spin-button,
+.nvx-no-spin::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.nvx-no-spin {
+  -moz-appearance: textfield;
+}
+
+/* ── Page Navigation Panel ──────────────────────────────────────────── */
+
+.nvx-page-nav {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 140px;
+  max-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  background-color: var(--color-ctp-mantle);
+  border: 1px solid var(--color-ctp-surface0);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  overflow-y: auto;
+}
+
+.nvx-page-nav-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-ctp-subtext0);
+  padding: 0 2px;
+  user-select: none;
+}
+
+.nvx-page-thumb {
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  border: 2px solid var(--color-ctp-surface1);
+  border-radius: 6px;
+  background-color: var(--color-ctp-base);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--color-ctp-subtext0);
+  user-select: none;
+  transition: border-color 0.15s;
+}
+
+.nvx-page-thumb:hover {
+  border-color: var(--color-ctp-blue);
+}
+
+.nvx-page-thumb.active {
+  border-color: var(--color-ctp-blue);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-ctp-blue) 25%, transparent);
+}
+
+.nvx-page-nav-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.nvx-page-nav-btn {
+  flex: 1;
+  font-size: 11px;
+  padding: 4px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--color-ctp-surface0);
+  color: var(--color-ctp-subtext0);
+  cursor: pointer;
+}
+
+.nvx-page-nav-btn:hover {
+  background-color: var(--color-ctp-surface1);
+  color: var(--color-ctp-text);
+}
